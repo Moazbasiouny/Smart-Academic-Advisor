@@ -1,0 +1,379 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/user/ontologies/2026/11/untitled-ontology-7/"
+     xml:base="http://www.semanticweb.org/user/ontologies/2026/11/untitled-ontology-7/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:smart-academic-advisor="http://www.semanticweb.org/smart-academic-advisor#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/smart-academic-advisor"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#advises -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#advises">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#AcademicAdvisor"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Student"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#belongsToProgram -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#belongsToProgram">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Student"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/smart-academic-advisor#AcademicProgram"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#eligibleFor -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#eligibleFor">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Student"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Course"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/smart-academic-advisor#hasCompletedCourse"/>
+            <rdf:Description>
+                <owl:inverseOf rdf:resource="http://www.semanticweb.org/smart-academic-advisor#requiresCourse"/>
+            </rdf:Description>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#enrolledIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#enrolledIn">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Student"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Course"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#hasAcademicRecord -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#hasAcademicRecord">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Student"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/smart-academic-advisor#AcademicRecord"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#hasCompletedCourse -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#hasCompletedCourse">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Student"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Course"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#requiresCourse -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#requiresCourse">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Course"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Course"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#courseCode -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#courseCode">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Course"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#courseGrade -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#courseGrade">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#AcademicRecord"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#courseName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#courseName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Course"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#creditHours -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#creditHours">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Course"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#semester -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#semester">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#AcademicRecord"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#studentGPA -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#studentGPA">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Student"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#studentID -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#studentID">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Student"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#studentName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/smart-academic-advisor#studentName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Student"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#AcademicAdvisor -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#AcademicAdvisor">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Person"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#AcademicProgram -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#AcademicProgram"/>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#AcademicRecord -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#AcademicRecord"/>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#CompletedCourseRecord -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#CompletedCourseRecord">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-academic-advisor#AcademicRecord"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#Course -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#Course"/>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#Department -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#Department"/>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#ElectiveCourse -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#ElectiveCourse">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Course"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#EligibleStudentForCourse -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#EligibleStudentForCourse"/>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#Enrollment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#Enrollment"/>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#Person -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#Person"/>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#PostgraduateStudent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#PostgraduateStudent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Student"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#RequiredCourse -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#RequiredCourse">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Course"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#Student -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#Student">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Person"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#UndergraduateStudent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/smart-academic-advisor#UndergraduateStudent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Student"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#Ahmed -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-academic-advisor#Ahmed">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Student"/>
+        <smart-academic-advisor:belongsToProgram rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Computer_Science"/>
+        <smart-academic-advisor:enrolledIn rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Programming_II"/>
+        <smart-academic-advisor:hasAcademicRecord rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Ahmed_Record"/>
+        <smart-academic-advisor:hasCompletedCourse rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Programming_I"/>
+        <smart-academic-advisor:studentGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.4</smart-academic-advisor:studentGPA>
+        <smart-academic-advisor:studentID>2026001</smart-academic-advisor:studentID>
+        <smart-academic-advisor:studentName>Ahmed</smart-academic-advisor:studentName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#Ahmed_Record -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-academic-advisor#Ahmed_Record">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-academic-advisor#AcademicRecord"/>
+        <smart-academic-advisor:courseGrade>A</smart-academic-advisor:courseGrade>
+        <smart-academic-advisor:semester>Fall 2026</smart-academic-advisor:semester>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#Computer_Science -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-academic-advisor#Computer_Science">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-academic-advisor#AcademicProgram"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#Dr_khaled -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-academic-advisor#Dr_khaled">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-academic-advisor#AcademicAdvisor"/>
+        <smart-academic-advisor:advises rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Ahmed"/>
+        <smart-academic-advisor:advises rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Sara"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#Programming_I -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-academic-advisor#Programming_I">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Course"/>
+        <smart-academic-advisor:courseCode>CS101</smart-academic-advisor:courseCode>
+        <smart-academic-advisor:courseName>Programming I</smart-academic-advisor:courseName>
+        <smart-academic-advisor:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3</smart-academic-advisor:creditHours>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#Programming_II -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-academic-advisor#Programming_II">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Course"/>
+        <smart-academic-advisor:requiresCourse rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Programming_I"/>
+        <smart-academic-advisor:courseCode>CS102</smart-academic-advisor:courseCode>
+        <smart-academic-advisor:courseName>Programming II</smart-academic-advisor:courseName>
+        <smart-academic-advisor:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3</smart-academic-advisor:creditHours>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/smart-academic-advisor#Sara -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/smart-academic-advisor#Sara">
+        <rdf:type rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Student"/>
+        <smart-academic-advisor:belongsToProgram rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Computer_Science"/>
+        <smart-academic-advisor:enrolledIn rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Programming_I"/>
+        <smart-academic-advisor:hasCompletedCourse rdf:resource="http://www.semanticweb.org/smart-academic-advisor#Programming_I"/>
+        <smart-academic-advisor:studentGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.7</smart-academic-advisor:studentGPA>
+        <smart-academic-advisor:studentID>2026002</smart-academic-advisor:studentID>
+        <smart-academic-advisor:studentName>Sara</smart-academic-advisor:studentName>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
